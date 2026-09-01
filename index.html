@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistem Laporan One Page Report (OPR) & Kalendar Program - SEKOLAH KEBANGSAAN SUNGAI TIRAM</title>
+    <!-- PWA Configuration -->
+    <meta name="theme-color" content="#0a3651">
+    <meta name="description" content="Sistem Penjana Laporan One Page Report (OPR) dan Kalendar Program Sekolah Kebangsaan Sungai Tiram">
+    <meta name="application-name" content="OPR SK Sungai Tiram">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="OPR SKST">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -100,6 +112,11 @@
                     <span>Kalendar Program</span>
                 </button>
             </nav>
+
+                <button id="pwaInstallBtn" type="button" onclick="installPWA()" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white transition-all duration-200 items-center gap-2 shadow" title="Pasang aplikasi pada peranti">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Pasang Aplikasi</span>
+                </button>
         </div>
     </header>
 
@@ -1818,5 +1835,49 @@
             }, 4000);
         }
     </script>
+
+    <!-- PWA Registration & Install Prompt -->
+    <script>
+        let deferredPwaPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredPwaPrompt = event;
+            const btn = document.getElementById('pwaInstallBtn');
+            if (btn) {
+                btn.classList.remove('hidden');
+                btn.classList.add('flex');
+            }
+        });
+
+        async function installPWA() {
+            if (!deferredPwaPrompt) return;
+            deferredPwaPrompt.prompt();
+            await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
+            const btn = document.getElementById('pwaInstallBtn');
+            if (btn) {
+                btn.classList.add('hidden');
+                btn.classList.remove('flex');
+            }
+        }
+
+        window.addEventListener('appinstalled', () => {
+            deferredPwaPrompt = null;
+            const btn = document.getElementById('pwaInstallBtn');
+            if (btn) {
+                btn.classList.add('hidden');
+                btn.classList.remove('flex');
+            }
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .catch((error) => console.warn('PWA service worker gagal didaftarkan:', error));
+            });
+        }
+    </script>
+
 </body>
 </html>
