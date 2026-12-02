@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Laporan One Page Report (OPR) & Kalendar Program - SEKOLAH KEBANGSAAN SUNGAI TIRAM</title>
+    <title>Sistem Jana OPR & Kalendar Program - SEKOLAH KEBANGSAAN SUNGAI TIRAM</title>
     <!-- PWA Configuration -->
     <meta name="theme-color" content="#0a3651">
-    <meta name="description" content="Sistem Penjana Laporan One Page Report (OPR) dan Kalendar Program Sekolah Kebangsaan Sungai Tiram">
-    <meta name="application-name" content="OPR SK Sungai Tiram">
+    <meta name="description" content="Sistem SMART OPR Generator dan Kalendar Program — SEKOLAH KEBANGSAAN SUNGAI TIRAM">
+    <meta name="application-name" content="OPR SEKOLAH KEBANGSAAN SUNGAI TIRAM">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="OPR SKST">
+    <meta name="apple-mobile-web-app-title" content="OPR SEKOLAH KEBANGSAAN SUNGAI TIRAM">
     <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="https://iili.io/onfD8SR.md.png">
+    <link rel="apple-touch-icon" href="https://iili.io/onfD8SR.md.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -81,42 +80,237 @@
                 display: none !important;
             }
         }
+        .hero-opr {
+            position: relative;
+            overflow: hidden;
+            color: white;
+            background: linear-gradient(135deg, #082f84 0%, #0d56bf 38%, #1aa7e9 100%);
+            box-shadow: 0 14px 40px rgba(2, 8, 23, 0.18);
+        }
+        .hero-opr::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--hero-bg);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 1;
+        }
+        .hero-opr::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(7, 34, 78, 0.10) 100%);
+        }
+        .hero-opr-inner {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-school-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            background: rgba(10, 35, 92, 0.84);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 1.2rem;
+            padding: 0.8rem 1.15rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 24px rgba(2, 8, 23, 0.18);
+        }
+        .hero-school-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.98);
+            padding: 0.32rem;
+            object-fit: contain;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+        }
+        .hero-school-name {
+            letter-spacing: 0.015em;
+            line-height: 1.08;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            font-size: clamp(1.35rem, 2.1vw, 1.95rem);
+        }
+        .hero-school-caption {
+            color: rgba(239, 246, 255, 0.9);
+        }
+        .hero-copy-wrap {
+            max-width: 760px;
+            padding-top: 1rem;
+        }
+        .hero-main-heading {
+            font-size: clamp(2.5rem, 6vw, 5.4rem);
+            line-height: 0.94;
+            font-weight: 900;
+            letter-spacing: 0.01em;
+            text-shadow: 0 4px 18px rgba(0,0,0,0.28);
+        }
+        .hero-main-subheading {
+            font-size: clamp(1rem, 2vw, 1.75rem);
+            line-height: 1.25;
+            font-weight: 700;
+            color: rgba(255,255,255,0.98);
+            text-shadow: 0 3px 12px rgba(0,0,0,0.24);
+        }
+        .hero-main-desc {
+            color: rgba(239, 246, 255, 0.92);
+            max-width: 52rem;
+        }
+        .hero-nav-shell {
+            background: linear-gradient(180deg, rgba(9, 45, 94, 0.88), rgba(18, 87, 140, 0.80));
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 1.2rem;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+            padding: 0.6rem !important;
+        }
+        .hero-nav-shell nav {
+            gap: 0.45rem !important;
+        }
+        .hero-nav-shell nav > button,
+        .hero-install-btn {
+            border-radius: 0.9rem !important;
+        }
+        @media (min-width: 768px) {
+            .hero-nav-shell {
+                max-width: 980px !important;
+            }
+        }
+        .hero-nav-btn-active {
+            background: rgba(255,255,255,0.99);
+            color: #0f3b82;
+            box-shadow: 0 8px 22px rgba(255,255,255,0.18);
+        }
+        .hero-nav-btn-inactive {
+            color: rgba(239, 246, 255, 0.97);
+            background: rgba(255,255,255,0.10);
+        }
+        .hero-nav-btn-inactive:hover {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+        }
+        .hero-install-btn {
+            background: rgba(16, 185, 129, 0.94);
+            color: white;
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+        }
+        .hero-install-btn:hover { background: rgba(5, 150, 105, 1); }
+        @media (max-width: 767px) {
+            .hero-opr::after {
+                background: linear-gradient(180deg, rgba(5, 18, 55, 0.94) 0%, rgba(8, 45, 94, 0.82) 42%, rgba(9, 48, 89, 0.92) 100%);
+            }
+            .hero-school-pill {
+                width: 100%;
+                border-radius: 1rem;
+                padding: 0.75rem 0.9rem;
+            }
+            .hero-school-logo {
+                width: 54px;
+                height: 54px;
+            }
+            .hero-copy-wrap {
+                padding-top: 1rem;
+            }
+            .hero-main-heading {
+                font-size: clamp(2.35rem, 11vw, 3.5rem);
+            }
+            .hero-main-subheading {
+                font-size: 1rem;
+            }
+            .hero-nav-shell {
+                background: linear-gradient(180deg, rgba(7, 38, 75, 0.90), rgba(12, 78, 120, 0.84));
+            }
+        }
+
+
+    
+        /* Header tanpa tajuk penerangan: ruang ilustrasi tidak ditindih teks. */
+        .hero-opr-inner {
+            min-height: clamp(320px, 34vw, 470px);
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .hero-school-pill { max-width: 100%; }
+        .hero-school-name { overflow-wrap: anywhere; }
+        @media (max-width: 767px) {
+            .hero-opr-inner { min-height: 280px; gap: 14px; }
+            .hero-opr::before { background-position: center center; }
+            .hero-nav-shell { max-width: 100%; }
+        }
+
+    
+        /* Moto sekolah pada header (dua baris, responsif). */
+        .hero-school-titles { display:flex; flex-direction:column; gap:5px; min-width:0; }
+        .hero-school-motto { display:flex; flex-direction:column; gap:2px; color:#f4fbff; font-size:clamp(0.77rem,1.2vw,0.97rem); font-weight:650; letter-spacing:0.015em; line-height:1.32; text-shadow:0 1px 6px rgba(0,0,0,.3); }
+        .hero-school-motto span:first-child { color:#fef08a; font-weight:800; }
+        @media(max-width:767px) { .hero-school-titles{gap:4px;} .hero-school-motto{font-size:0.78rem;} .hero-school-name{font-size:clamp(1.1rem,4.1vw,1.5rem)!important;} }
+
     </style>
+<style id="oprIntegratedTemplateStyles">.report{--base:#0757a0;--darkbase:#093b72;--lightbase:#edf7ff;--accent:#2ca5e2;--line:#b4d6ef;--paper:#fff;--ink:#162235;background:var(--paper);color:var(--ink);width:210mm;height:297mm;padding:10mm 10mm 8mm;display:flex;flex-direction:column;gap:3mm;overflow:hidden;position:relative;font-family:Arial,"Segoe UI",sans-serif;font-size:9.1pt;line-height:1.27}.report *{box-sizing:border-box}.report:before,.report:after{content:"";pointer-events:none;position:absolute;left:0;right:0;height:2.2mm;background:var(--base)}.report:before{top:0}.report:after{bottom:0}.report-head{height:28mm;flex-shrink:0;display:flex;align-items:center;gap:4mm;border-bottom:1.3px solid var(--base);padding:2mm 0 3mm}.crest{width:21mm;height:21mm;object-fit:contain;flex:none}.crest-placeholder{height:21mm;width:21mm;flex:none;border:1px dashed var(--line);display:grid;place-items:center;color:var(--base);font-weight:bold;font-size:7pt;text-align:center}.head-copy{flex:1;min-width:0}.school-name{text-transform:uppercase;font-size:16pt;line-height:1.06;letter-spacing:.1px;font-weight:900;color:var(--darkbase)}.report-title{font-size:10pt;font-weight:800;margin-top:2mm}.unit-tag{font-weight:800;color:var(--base);background:var(--lightbase);padding:2.2mm 3mm;border-radius:3mm;max-width:39mm;overflow-wrap:anywhere;text-align:center;font-size:8pt}.program-info{flex-shrink:0;border:1px solid var(--line);border-radius:2mm;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:white}.info-row{min-height:9mm;display:flex;align-items:stretch;border-bottom:1px solid #dce5ee;min-width:0}.info-row.wide{grid-column:span 2}.info-row:nth-last-child(-n+2){border-bottom:0}.info-label{width:29mm;background:var(--lightbase);color:var(--darkbase);font-size:7.6pt;font-weight:850;display:flex;align-items:center;padding:1.6mm 2mm;flex-shrink:0}.info-value{padding:1.5mm 2mm;display:flex;align-items:center;min-width:0;font-weight:700;overflow-wrap:anywhere;font-size:8.6pt}.info-row.wide .info-label{width:29mm}.report-sections{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3mm}.report-card{border:1px solid var(--line);border-radius:3mm;overflow:hidden;display:flex;flex-direction:column;min-height:0;background:white}.card-heading{background:var(--base);color:white;font-size:9pt;font-weight:850;padding:2.4mm 3mm;flex-shrink:0;display:flex;gap:2mm;align-items:center}.card-heading .mark{font-size:10pt}.card-text{padding:2.5mm 3.2mm;flex:1;min-height:0;overflow:hidden;font-size:9pt;line-height:1.34;overflow-wrap:break-word;white-space:pre-wrap}.report-photos{flex-shrink:0;height:54mm;border:1px solid var(--line);border-radius:3mm;padding:2.2mm 2.4mm 2.5mm}.photos-title{font-weight:850;color:var(--darkbase);font-size:8.7pt;margin-bottom:2mm}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2mm;height:43mm}.photo-slot{border:1px solid var(--line);border-radius:2mm;overflow:hidden;background:var(--lightbase);position:relative;display:grid;place-items:center;color:#7994ae;font-size:8pt}.photo-slot img{width:100%;height:100%;object-fit:cover;display:block}.report-sign{height:28mm;flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:1mm;padding-top:3mm}.sign-block{text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0}.sign-block:first-child{border-right:1px solid var(--line)}.sign-caption{font-weight:850;font-size:8pt;color:var(--darkbase)}.sign-space{flex:1;min-height:8mm}.sign-line{width:70%;border-top:1px solid #8593a4;margin:0 0 1mm}.sign-name{font-size:8.7pt;font-weight:800;line-height:1.25}.sign-role{font-size:7.8pt;color:#3c4b5d}.theme-blue{--base:#085bab;--darkbase:#073e77;--lightbase:#eaf5ff;--accent:#48a7ef;--line:#a9cee9}.theme-blue .report-head{background:linear-gradient(110deg,#e7f5ff,white 72%);border-bottom:3px solid #1682d5}.theme-blue .card-heading{background:linear-gradient(100deg,#074d91,#1785d0)}.theme-blue:after{background:linear-gradient(90deg,#064c90,#72c9ff,#064c90)}.theme-gold{--base:#116143;--darkbase:#0b4a31;--lightbase:#f8f5e7;--accent:#c8a44b;--line:#c9ad5e;--paper:#fffdf7}.theme-gold:before,.theme-gold:after{background:linear-gradient(90deg,#0e5037,#daa94c,#0e5037);height:3mm}.theme-gold .report-head{border-bottom:2px solid #b79a49;background:linear-gradient(105deg,#edf4ea,#fff9e8)}.theme-gold .school-name{color:#0b5037}.theme-gold .report-card{box-shadow:0 1px 0 #d5b764}.theme-gold .card-heading{background:linear-gradient(90deg,#084a31,#1b754f);border-bottom:2px solid #dcb951}.theme-gold .unit-tag{border:1px solid #c5a350}.theme-minimal{--base:#0e8785;--darkbase:#273039;--lightbase:#f2f6f6;--accent:#7ecfca;--line:#a5bec0}.theme-minimal:before{height:1.2mm;background:#0b8585}.theme-minimal:after{height:1.2mm;background:#0b8585}.theme-minimal .report-head{border-bottom:1px solid #0e8785}.theme-minimal .card-heading{background:#303943;color:white;border-left:5mm solid #0e8785}.theme-minimal .report-card,.theme-minimal .report-photos{border-radius:1mm}.theme-minimal .unit-tag{color:#087d7a}.theme-sport{--base:#f26a0e;--darkbase:#0e2755;--lightbase:#fff0df;--accent:#fe9d37;--line:#e8ad79}.theme-sport:before,.theme-sport:after{height:4mm;background:linear-gradient(120deg,#0b285c 0 23%,#f97316 23% 48%,#0b285c 48% 80%,#f97316 80%)}.theme-sport .report-head{background:linear-gradient(110deg,#071f4e,#154078);color:white;border-bottom:3px solid #fb7d17;margin:-1mm -1mm 0;padding:3mm}.theme-sport .school-name,.theme-sport .report-title{color:white}.theme-sport .unit-tag{background:#ff841a;color:#101e45}.theme-sport .card-heading{background:linear-gradient(105deg,#0b285e 0 70%,#f47413 70% 100%)}.theme-sport .report-card:nth-child(2) .card-heading,.theme-sport .report-card:nth-child(3) .card-heading{background:linear-gradient(105deg,#ef6b10 0 70%,#0b285e 70%)}.theme-sport .info-label{background:#fff1e4;color:#a33b03}.report.compact .card-text{font-size:8.2pt;line-height:1.22;padding:2mm 2.5mm}.report.compact .school-name{font-size:14pt}.report.compact .report-head{height:25mm}.report.compact .report-photos{height:50mm}.report.compact .photo-grid{height:39mm}.report.compact .report-sign{height:26mm}.report.tiny .card-text{font-size:7.3pt;line-height:1.15}.report.tiny .report-head{height:23mm}.report.tiny .report-photos{height:46mm}.report.tiny .photo-grid{height:35mm}.report.tiny .report-sign{height:24mm}
+/* OPR template gallery - separate from original editor, sheet, and print report */
+#oprTemplateToolbar{padding:12px 16px;background:#f8fbff;border-bottom:1px solid #dbeafe;}
+#oprTemplateToolbar .opr-theme-label{font-size:12px;font-weight:900;letter-spacing:.03em;color:#244a77;margin-bottom:9px}
+#oprTemplateChoices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.opr-theme-pick{display:flex;flex-direction:column;align-items:center;gap:5px;justify-content:center;border:2px solid #dbe4ee;background:#fff;color:#274363;border-radius:11px;min-height:57px;padding:7px 6px;font-size:10px;font-weight:800;line-height:1.2;cursor:pointer;text-align:center}
+.opr-theme-pick[aria-pressed="true"]{border-color:#0876ce;background:#eff8ff;box-shadow:0 0 0 2px rgba(10,118,206,.13)}
+.opr-theme-pick .opr-swatches{display:flex;gap:2px;height:12px;width:64px;overflow:hidden;border-radius:4px}
+.opr-theme-pick .opr-swatches i{flex:1;display:block}
+#oprTemplatePreview{display:none;justify-content:center;align-items:flex-start;padding:12px;overflow:hidden;min-height:470px}
+#oprTemplatePreview .report{box-shadow:0 10px 30px rgba(15,23,42,.20);transform-origin:top center;flex-shrink:0;--opr-scale:.85;transform:scale(var(--opr-scale));margin-bottom:calc(-297mm * (1 - var(--opr-scale)))}
+#oprTemplateWarning{font-size:12px;font-weight:650;color:#b45309;padding:7px 14px;background:#fffbeb;display:none}
+#oprTemplatePreview .report.compact .card-text{font-size:8.2pt}
+#oprTemplatePreview .report.tiny .card-text{font-size:7.3pt}
+@media(max-width:900px){#oprTemplateChoices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:580px){#oprTemplateChoices{grid-template-columns:repeat(2,minmax(0,1fr))}.opr-theme-pick{min-height:48px}}
+
+/* PEMBETULAN CETAK A4: ukuran 210mm TERMASUK padding dan border. */
+.report, .report::before, .report::after,
+.report *, .report *::before, .report *::after { box-sizing: border-box; }
+.report { width:210mm; max-width:210mm; min-width:0; height:297mm; max-height:297mm; }
+.report-head, .program-info, .report-sections, .report-card, .report-photos,
+.report-sign, .info-row, .info-value, .head-copy, .photo-grid, .photo-slot,
+.report-card .card-text { min-width:0; max-width:100%; }
+.report .photo-slot img {display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;}
+.report .crest {max-width:21mm;max-height:21mm;object-fit:contain;}
+.report .school-name, .report .report-title, .report .unit-tag,
+.report .info-value, .report .card-text { overflow-wrap:anywhere; }
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
 
-    <!-- Header Utama -->
-    <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-900 text-white shadow-lg sticky top-0 z-40 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center gap-4">
-            <div class="flex items-center space-x-3">
-                <img src="https://iili.io/CZ9m1yP.md.png" alt="Lencana SEKOLAH KEBANGSAAN SUNGAI TIRAM" class="h-12 w-auto bg-white p-1 rounded-full shadow-md object-contain" onerror="this.src='https://placehold.co/100x100/0284c7/fff?text=SKST'">
-                <div>
-                    <h1 class="font-extrabold text-lg sm:text-xl tracking-wide leading-tight">SEKOLAH KEBANGSAAN SUNGAI TIRAM</h1>
-                    <p class="text-xs text-brand-100 font-light">Sistem Penjana Laporan Ringkas & Kalendar Aktiviti Tahunan</p>
-                </div>
+    <!-- Header utama: lencana dan nama SEKOLAH KEBANGSAAN SUNGAI TIRAM, ilustrasi asal, tab kompak. -->
+    <header class="hero-opr no-print" style="--hero-bg: url('smart-opr-header.png');">
+        <div class="hero-opr-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+            <div class="hero-school-pill max-w-max">
+                <img src="https://iili.io/onfD8SR.md.png" alt="Lencana SEKOLAH KEBANGSAAN SUNGAI TIRAM" class="hero-school-logo" onerror="this.src='https://placehold.co/140x140/ffffff/0f3b82?text=LOGO'">
+                <div class="hero-school-titles"><h1 class="hero-school-name font-extrabold text-lg sm:text-2xl">SEKOLAH KEBANGSAAN SUNGAI TIRAM</h1></div>
             </div>
 
-            <!-- Tab Navigation -->
-            <nav class="flex bg-brand-900/60 p-1 rounded-xl border border-brand-700/50 flex-wrap gap-1">
-                <button id="tabFormBtn" onclick="switchTab('form')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-white text-brand-900 shadow">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <span>Bina Laporan</span>
+            <div class="hero-nav-shell p-2.5 sm:p-3 max-w-4xl w-full mt-5">
+                <nav aria-label="Navigasi utama" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <button type="button" id="tabFormBtn" onclick="switchTab('form')" class="px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 hero-nav-btn-active">
+                        <i class="fa-solid fa-pen-to-square"></i><span>Bina Laporan</span>
+                    </button>
+                    <button type="button" id="tabListBtn" onclick="switchTab('list')" class="px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 hero-nav-btn-inactive">
+                        <i class="fa-solid fa-folder-open"></i><span>Lihat Laporan</span>
+                        <span id="reportCountBadge" class="bg-brand-500 text-white text-[11px] px-2 py-0.5 rounded-full font-bold">0</span>
+                    </button>
+                    <button type="button" id="tabCalendarBtn" onclick="switchTab('calendar')" class="px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 hero-nav-btn-inactive">
+                        <i class="fa-solid fa-calendar-days"></i><span>Kalendar Program</span>
+                    </button>
+                </nav>
+                <button id="pwaInstallBtn" type="button" onclick="installPWA()" class="hidden mt-2 w-full px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 items-center justify-center gap-1.5 hero-install-btn" title="Pasang aplikasi pada peranti">
+                    <i class="fa-solid fa-download"></i><span>Pasang Aplikasi</span>
                 </button>
-                <button id="tabListBtn" onclick="switchTab('list')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-brand-100 hover:text-white transition-all duration-200 flex items-center gap-2">
-                    <i class="fa-solid fa-folder-open"></i>
-                    <span>Lihat Laporan</span>
-                    <span id="reportCountBadge" class="bg-brand-500 text-white text-xs px-2 py-0.5 rounded-full font-bold">0</span>
-                </button>
-                <button id="tabCalendarBtn" onclick="switchTab('calendar')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-brand-100 hover:text-white transition-all duration-200 flex items-center gap-2">
-                    <i class="fa-solid fa-calendar-days"></i>
-                    <span>Kalendar Program</span>
-                </button>
-            </nav>
-
-                <button id="pwaInstallBtn" type="button" onclick="installPWA()" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 text-white transition-all duration-200 items-center gap-2 shadow" title="Pasang aplikasi pada peranti">
-                    <i class="fa-solid fa-download"></i>
-                    <span>Pasang Aplikasi</span>
-                </button>
+            </div>
         </div>
     </header>
 
@@ -533,16 +727,18 @@
                 </div>
             </div>
 
-            <!-- Modal Content (A4 Paper Container) -->
+            <div id="oprTemplateToolbar" class="no-print"><div class="opr-theme-label">PILIH TEMPlAT LAPORAN · Pratonton dan cetakan A4</div><div id="oprTemplateChoices"><button type="button" class="opr-theme-pick" data-opr-theme="asal" aria-pressed="true" onclick="chooseOprTemplate('asal')"><span class="opr-swatches"><i style="background:#075e9f"></i><i style="background:#dbeafe"></i><i style="background:#0f172a"></i></span><span>Asal · SEKOLAH KEBANGSAAN SUNGAI TIRAM</span></button><button type="button" class="opr-theme-pick" data-opr-theme="blue" aria-pressed="false" onclick="chooseOprTemplate('blue')"><span class="opr-swatches"><i style="background:#083e80"></i><i style="background:#1680cf"></i><i style="background:#eaf5ff"></i></span><span>01 · Corporate Blue</span></button><button type="button" class="opr-theme-pick" data-opr-theme="gold" aria-pressed="false" onclick="chooseOprTemplate('gold')"><span class="opr-swatches"><i style="background:#06432c"></i><i style="background:#caa554"></i><i style="background:#fff9e6"></i></span><span>02 · Emerald Gold</span></button><button type="button" class="opr-theme-pick" data-opr-theme="minimal" aria-pressed="false" onclick="chooseOprTemplate('minimal')"><span class="opr-swatches"><i style="background:#24313b"></i><i style="background:#0d8b87"></i><i style="background:#f5f7f7"></i></span><span>03 · Modern Minimalist</span></button><button type="button" class="opr-theme-pick" data-opr-theme="sport" aria-pressed="false" onclick="chooseOprTemplate('sport')"><span class="opr-swatches"><i style="background:#0d2656"></i><i style="background:#fb7513"></i><i style="background:#fff0e0"></i></span><span>04 · Sporty Dynamic</span></button></div><div id="oprTemplateWarning" role="status">Kandungan terlalu panjang untuk muat sepenuhnya dalam templat A4. Ringkaskan kandungan sebelum mencetak.</div></div>
+<!-- Modal Content (A4 Paper Container) -->
             <div class="p-4 sm:p-8 bg-slate-300 overflow-x-auto flex justify-center">
                 
                 <!-- PRINT CONTENT AREA -->
-                <div id="printContent" class="print-content a4-page">
+                <div id="oprTemplatePreview" aria-live="polite"><article class="report theme-blue" id="integratedOprReport"><header class="report-head"><div class="crest-placeholder" id="tCrestWrap">LOGO<br/>SEKOLAH</div><div class="head-copy"><div class="school-name" id="trSchool"></div><div class="report-title">LAPORAN DOKUMENTASI RINGKAS / ONE PAGE REPORT (OPR)</div></div><div class="unit-tag" id="trUnit"></div></header><section class="program-info"><div class="info-row wide"><div class="info-label">NAMA PROGRAM</div><div class="info-value" id="trProgram"></div></div><div class="info-row"><div class="info-label">TARIKH &amp; HARI</div><div class="info-value" id="trDate"></div></div><div class="info-row"><div class="info-label" style="width:22mm">TEMPAT</div><div class="info-value" id="trVenue"></div></div><div class="info-row wide" style="border:0"><div class="info-label">UNIT / SASARAN</div><div class="info-value" id="trTarget"></div></div></section><section class="report-sections"><div class="report-card"><div class="card-heading"><span class="mark">◎</span> OBJEKTIF PROGRAM</div><div class="card-text" id="trObjectives"></div></div><div class="report-card"><div class="card-heading"><span class="mark">⚠</span> KELEMAHAN / MASALAH</div><div class="card-text" id="trWeaknesses"></div></div><div class="report-card"><div class="card-heading"><span class="mark">★</span> KEKUATAN PROGRAM</div><div class="card-text" id="trStrengths"></div></div><div class="report-card"><div class="card-heading"><span class="mark">↗</span> CADANGAN PENAMBAHBAIKAN</div><div class="card-text" id="trImprovements"></div></div></section><section class="report-photos"><div class="photos-title">▣ DOKUMENTASI BERGAMBAR</div><div class="photo-grid"><div class="photo-slot" id="tp1">Gambar 1</div><div class="photo-slot" id="tp2">Gambar 2</div><div class="photo-slot" id="tp3">Gambar 3</div></div></section><footer class="report-sign"><div class="sign-block"><div class="sign-caption">DISEDIAKAN OLEH:</div><div class="sign-space"></div><div class="sign-line"></div><div class="sign-name" id="trPrepared"></div><div class="sign-role" id="trPosition"></div></div><div class="sign-block"><div class="sign-caption">DISAHKAN OLEH:</div><div class="sign-space"></div><div class="sign-line"></div><div class="sign-name" id="trApproved"></div><div class="sign-role" id="trApprovalRole"></div></div></footer></article></div>
+<div id="printContent" class="print-content a4-page">
                     <div class="school-frame">
                         <div>
                             <!-- School Header Banner -->
                             <div class="border-b-2 border-slate-900 pb-3 mb-3 flex items-center justify-between gap-4">
-                                <img src="https://iili.io/CZ9m1yP.md.png" alt="Lencana SEKOLAH KEBANGSAAN SUNGAI TIRAM" class="h-16 w-auto object-contain" onerror="this.src='https://placehold.co/100x100/0284c7/fff?text=SKST'">
+                                <img src="https://iili.io/onfD8SR.md.png" alt="Lencana SEKOLAH KEBANGSAAN SUNGAI TIRAM" class="h-16 w-auto object-contain" onerror="this.src='https://placehold.co/100x100/0284c7/fff?text=SKST'">
                                 <div class="text-center flex-1">
                                     <h2 class="text-lg font-black tracking-wider text-slate-900 uppercase">SEKOLAH KEBANGSAAN SUNGAI TIRAM</h2>
                                     <p class="text-[9.5pt] font-extrabold text-brand-800 uppercase tracking-wide">LAPORAN DOKUMENTASI RINGKAS / ONE PAGE REPORT (OPR)</p>
@@ -628,12 +824,30 @@
                             </div>
                         </div>
 
-                        <!-- Prepared By Footer Signature (CENTERED AT BOTTOM) -->
-                        <div class="pt-3 border-t-2 border-slate-300 flex flex-col items-center justify-center text-center text-[9pt] mt-auto">
-                            <p class="font-bold text-slate-900 uppercase tracking-wider text-[8.5pt]">DISEDIAKAN OLEH:</p>
-                            <div class="h-10"></div> <!-- Ruang Tandatangan -->
-                            <p id="viewNamaGuru" class="font-extrabold text-slate-900 uppercase underline text-[9.5pt] font-sans">-</p>
-                            <p id="viewJawatanGuru" class="text-slate-700 font-medium text-[8.5pt]">-</p>
+                        <!-- Footer Tandatangan -->
+                        <div class="pt-3 border-t-2 border-slate-300 grid grid-cols-2 gap-6 text-center text-[9pt] mt-auto">
+                            <!-- Disediakan Oleh -->
+                            <div class="flex flex-col items-center justify-end">
+                                <p class="font-bold text-slate-900 uppercase tracking-wider text-[8.5pt]">DISEDIAKAN OLEH:</p>
+                                <div class="h-12"></div> <!-- Ruang Tandatangan -->
+                                <p id="viewNamaGuru" class="font-extrabold text-slate-900 uppercase underline text-[9.5pt] font-sans">-</p>
+                                <p id="viewJawatanGuru" class="text-slate-700 font-medium text-[8.5pt]">-</p>
+                            </div>
+
+                            <!-- Disahkan Oleh -->
+                            <div class="border-l border-slate-300 pl-6">
+                                <p class="font-bold text-slate-900 uppercase tracking-wider text-[8.5pt] mb-2">DISAHKAN OLEH:</p>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="flex flex-col items-center justify-end">
+                                        <div class="h-12"></div> <!-- Ruang Tandatangan 1 -->
+                                        <div class="w-full border-t border-slate-700 pt-1"></div>
+                                    </div>
+                                    <div class="flex flex-col items-center justify-end">
+                                        <div class="h-12"></div> <!-- Ruang Tandatangan 2 -->
+                                        <div class="w-full border-t border-slate-700 pt-1"></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -737,8 +951,8 @@
             const tabListBtn = document.getElementById('tabListBtn');
             const tabCalendarBtn = document.getElementById('tabCalendarBtn');
 
-            const inactiveClass = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-brand-100 hover:text-white transition-all duration-200 flex items-center gap-2";
-            const activeClass = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-white text-brand-900 shadow";
+            const inactiveClass = "px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 hero-nav-btn-inactive";
+            const activeClass = "px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 hero-nav-btn-active";
 
             tabForm.classList.add('hidden');
             tabList.classList.add('hidden');
@@ -1730,7 +1944,140 @@
                             justify-content: space-between;
                             background: #ffffff;
                         }
-                    </style>
+        .hero-opr {
+            position: relative;
+            overflow: hidden;
+            color: white;
+            background: linear-gradient(135deg, #082f84 0%, #0d56bf 38%, #1aa7e9 100%);
+            box-shadow: 0 14px 40px rgba(2, 8, 23, 0.18);
+        }
+        .hero-opr::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--hero-bg);
+            background-size: cover;
+            background-position: center;
+            opacity: 0.90;
+        }
+        .hero-opr::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(5, 18, 55, 0.95) 0%, rgba(7, 35, 94, 0.86) 28%, rgba(8, 67, 134, 0.58) 58%, rgba(8, 56, 112, 0.42) 100%);
+        }
+        .hero-opr-inner {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-school-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.9rem;
+            background: rgba(10, 35, 92, 0.84);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 1.2rem;
+            padding: 0.75rem 1rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 26px rgba(2, 8, 23, 0.18);
+        }
+        .hero-school-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.97);
+            padding: 0.3rem;
+            object-fit: contain;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+        }
+        .hero-school-name {
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+        }
+        .hero-school-caption {
+            color: rgba(239, 246, 255, 0.9);
+        }
+        .hero-copy-wrap {
+            max-width: 760px;
+            padding-top: 1rem;
+        }
+        .hero-main-heading {
+            font-size: clamp(2.5rem, 6vw, 5.4rem);
+            line-height: 0.94;
+            font-weight: 900;
+            letter-spacing: 0.01em;
+            text-shadow: 0 4px 18px rgba(0,0,0,0.28);
+        }
+        .hero-main-subheading {
+            font-size: clamp(1rem, 2vw, 1.75rem);
+            line-height: 1.25;
+            font-weight: 700;
+            color: rgba(255,255,255,0.98);
+            text-shadow: 0 3px 12px rgba(0,0,0,0.24);
+        }
+        .hero-main-desc {
+            color: rgba(239, 246, 255, 0.92);
+            max-width: 52rem;
+        }
+        .hero-nav-shell {
+            background: linear-gradient(180deg, rgba(9, 45, 94, 0.90), rgba(18, 87, 140, 0.82));
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+        }
+        .hero-nav-btn-active {
+            background: rgba(255,255,255,0.98);
+            color: #0f3b82;
+            box-shadow: 0 8px 22px rgba(255,255,255,0.18);
+        }
+        .hero-nav-btn-inactive {
+            color: rgba(239, 246, 255, 0.96);
+            background: rgba(255,255,255,0.08);
+        }
+        .hero-nav-btn-inactive:hover {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+        }
+        .hero-install-btn {
+            background: rgba(16, 185, 129, 0.94);
+            color: white;
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+        }
+        .hero-install-btn:hover { background: rgba(5, 150, 105, 1); }
+        @media (max-width: 767px) {
+            .hero-opr::after {
+                background: linear-gradient(180deg, rgba(5, 18, 55, 0.94) 0%, rgba(8, 45, 94, 0.82) 42%, rgba(9, 48, 89, 0.92) 100%);
+            }
+            .hero-school-pill {
+                width: 100%;
+                border-radius: 1rem;
+                padding: 0.75rem 0.9rem;
+            }
+            .hero-school-logo {
+                width: 54px;
+                height: 54px;
+            }
+            .hero-copy-wrap {
+                padding-top: 1rem;
+            }
+            .hero-main-heading {
+                font-size: clamp(2.35rem, 11vw, 3.5rem);
+            }
+            .hero-main-subheading {
+                font-size: 1rem;
+            }
+            .hero-nav-shell {
+                background: linear-gradient(180deg, rgba(7, 38, 75, 0.90), rgba(12, 78, 120, 0.84));
+            }
+        }
+
+
+    </style>
                 </head>
                 <body class="bg-white">
                     <div class="a4-page">
@@ -1754,7 +2101,7 @@
         // LOCAL STORAGE HELPERS
         function saveLocalReports() {
             try {
-                localStorage.setItem('opr_sk_sungai_tiram_data', JSON.stringify(reportsData));
+                localStorage.setItem('opr_sk_sungai_tiram_20261202_data', JSON.stringify(reportsData));
             } catch (e) {
                 console.warn("Local storage write error:", e);
             }
@@ -1762,7 +2109,7 @@
 
         function loadLocalReports() {
             try {
-                const stored = localStorage.getItem('opr_sk_sungai_tiram_data');
+                const stored = localStorage.getItem('opr_sk_sungai_tiram_20261202_data');
                 if (stored) {
                     reportsData = JSON.parse(stored);
                 } else {
@@ -1879,5 +2226,110 @@
         }
     </script>
 
+<script>
+
+/* Integration: 4 designs from SMART_OPR_4_Templat(1).html. Existing storage, editing and Google Sheets logic untouched. */
+const OPR_ADDED_TEMPLATE_NAMES={asal:'Templat Asal',blue:'Corporate Blue',gold:'Emerald Gold',minimal:'Modern Minimalist',sport:'Sporty Dynamic'};
+let selectedOprTemplate='asal';
+try {const saved=localStorage.getItem('opr_sk_sungai_tiram_20261202_template');if(OPR_ADDED_TEMPLATE_NAMES[saved])selectedOprTemplate=saved;}catch(e){}
+function oprSetText(id,v){const e=document.getElementById(id);if(e)e.textContent=(v===undefined||v===null||v==='')?'-':String(v);}
+function oprNumbered(v){return String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map((s,i)=>`${i+1}. ${s.replace(/^\d+[.)]\s*/, '')}`).join('\n');}
+function oprUpdateFit(){
+ const root=document.getElementById('integratedOprReport');if(!root)return;
+ root.classList.remove('compact','tiny');
+ const cards=[...root.querySelectorAll('.card-text')];
+ const overflow=()=>cards.some(e=>e.scrollHeight>e.clientHeight+2);
+ if(overflow())root.classList.add('compact');
+ if(overflow())root.classList.add('tiny');
+ const warn=document.getElementById('oprTemplateWarning');if(warn)warn.style.display=overflow()?'block':'none';
+}
+function oprTemplatePreviewScale(){
+ const wrap=document.getElementById('oprTemplatePreview'),root=document.getElementById('integratedOprReport');
+ if(!wrap||!root)return;
+ const available=Math.max(240,wrap.clientWidth-25);
+ const scale=Math.min(0.95,available/794);
+ root.style.setProperty('--opr-scale',String(scale));
+ requestAnimationFrame(oprUpdateFit);
+}
+function oprRenderChosenTemplate(){
+ const preview=document.getElementById('oprTemplatePreview');if(!preview)return;
+ const report=document.getElementById('integratedOprReport');
+ const original=document.getElementById('printContent');
+ const isCustom=selectedOprTemplate!=='asal';
+ original.style.display=isCustom?'none':'';
+ preview.style.display=isCustom?'flex':'none';
+ document.querySelectorAll('[data-opr-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.oprTheme===selectedOprTemplate)));
+ if(!isCustom)return;
+ report.className='report theme-'+selectedOprTemplate;
+ const r=window.currentActiveReport||currentActiveReport;
+ if(!r)return;
+ oprSetText('trSchool','SEKOLAH KEBANGSAAN SUNGAI TIRAM');
+ oprSetText('trUnit',r.unit||'UMUM');
+ oprSetText('trProgram',r.namaProgram);
+ const d1=typeof formatDateDisplay==='function'?formatDateDisplay(r.tarikhMula,true):r.tarikhMula;
+ const d2=r.tarikhAkhir&&r.tarikhAkhir!==r.tarikhMula?(typeof formatDateDisplay==='function'?formatDateDisplay(r.tarikhAkhir,true):r.tarikhAkhir):'';
+ oprSetText('trDate',d1+(d2?' hingga '+d2:''));
+ oprSetText('trVenue',r.tempat);
+ oprSetText('trTarget',r.sasaran);
+ oprSetText('trObjectives',oprNumbered(r.objektif));
+ oprSetText('trWeaknesses',oprNumbered(r.kelemahan));
+ oprSetText('trStrengths',oprNumbered(r.kekuatan));
+ oprSetText('trImprovements',oprNumbered(r.penambahbaikan));
+ oprSetText('trPrepared',r.namaGuru);
+ oprSetText('trPosition',r.jawatanGuru);
+ // The original OPR intentionally leaves two approval signature spaces blank.
+ oprSetText('trApproved','');oprSetText('trApprovalRole','');
+ const crest=document.getElementById('tCrestWrap');
+ if(crest){crest.innerHTML='';const img=document.createElement('img');img.src='https://iili.io/onfD8SR.md.png';img.className='crest';img.alt='Lencana SEKOLAH KEBANGSAAN SUNGAI TIRAM';crest.appendChild(img)}
+ for(let i=0;i<3;i++){
+   const slot=document.getElementById('tp'+(i+1));if(!slot)continue;
+   slot.replaceChildren();const pic=r.images&&r.images[i];
+   if(pic){const img=document.createElement('img');img.src=typeof formatImageUrl==='function'?formatImageUrl(pic):pic;img.alt='Dokumentasi '+(i+1);slot.appendChild(img)}
+   else slot.textContent='Gambar '+(i+1);
+ }
+ requestAnimationFrame(oprTemplatePreviewScale);
+}
+function chooseOprTemplate(name){
+ if(!OPR_ADDED_TEMPLATE_NAMES[name])return;
+ selectedOprTemplate=name;
+ try{localStorage.setItem('opr_sk_sungai_tiram_20261202_template',name)}catch(e){}
+ oprRenderChosenTemplate();
+}
+window.chooseOprTemplate=chooseOprTemplate;
+const originalOprViewReportModal=viewReportModal;
+viewReportModal=function(id){
+ originalOprViewReportModal(id);
+ oprRenderChosenTemplate();
+};
+const originalOprTriggerPrintModal=triggerPrintModal;
+triggerPrintModal=function(){
+ if(selectedOprTemplate==='asal')return originalOprTriggerPrintModal();
+ if(!currentActiveReport)return;
+ oprRenderChosenTemplate();
+ const root=document.getElementById('integratedOprReport');
+ if(!root)return;
+ oprUpdateFit();
+ const css=document.getElementById('oprIntegratedTemplateStyles').textContent;
+ const printWindow=window.open('','_blank');
+ if(!printWindow){alert('Sila benarkan popup untuk mencetak laporan.');return}
+ const reportHTML=root.outerHTML;
+ const safeName=String(currentActiveReport.namaProgram||'Laporan OPR').replace(/[<>&"']/g,'');
+ printWindow.document.write(`<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>${safeName} - OPR</title><style>${css}\n
+@page { size: A4 portrait; margin: 0; }
+html,body {box-sizing:border-box!important;width:210mm!important;max-width:210mm!important;height:297mm!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important;}
+*,*::before,*::after {box-sizing:border-box!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+.print-content {width:210mm!important;max-width:210mm!important;margin:0!important;padding:0!important;overflow:hidden!important;}
+#integratedOprReport {display:flex!important;box-sizing:border-box!important;position:relative!important;transform:none!important;transform-origin:top left!important;margin:0!important;padding:10mm 10mm 8mm!important;box-shadow:none!important;width:210mm!important;max-width:210mm!important;min-width:210mm!important;height:297mm!important;max-height:297mm!important;--opr-scale:1!important;overflow:hidden!important;}
+#integratedOprReport .report-photos, #integratedOprReport .report-sections, #integratedOprReport .report-sign {width:100%!important;max-width:100%!important;min-width:0!important;}
+#integratedOprReport .photo-grid {width:100%!important;min-width:0!important;}
+#integratedOprReport .photo-slot img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:cover!important;}
+</style></head><body><div class="print-content">${reportHTML}</div></body></html>`);
+ printWindow.document.close();
+ const imgs=[...printWindow.document.images];
+ Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(done=>{img.onload=done;img.onerror=done}))).then(()=>{printWindow.focus();printWindow.print()});
+};
+window.addEventListener('resize',()=>{if(selectedOprTemplate!=='asal')oprTemplatePreviewScale()});
+
+</script>
 </body>
 </html>

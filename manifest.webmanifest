@@ -1,43 +1,20 @@
 {
+  "name": "SMART OPR GENERATOR — SEKOLAH KEBANGSAAN SUNGAI TIRAM",
+  "short_name": "OPR SK Sungai Tiram",
+  "description": "Sistem Jana OPR 5 Templat dan Kalendar Program SK Sungai Tiram",
   "id": "./",
-  "name": "Sistem OPR - Sekolah Kebangsaan Sungai Tiram",
-  "short_name": "OPR SKST",
-  "description": "Sistem Penjana Laporan One Page Report (OPR) dan Kalendar Program Sekolah Kebangsaan Sungai Tiram.",
-  "lang": "ms-MY",
-  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "minimal-ui"
-  ],
-  "orientation": "any",
   "background_color": "#f1f5f9",
   "theme_color": "#0a3651",
-  "categories": [
-    "education",
-    "productivity"
-  ],
+  "lang": "ms",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
+      "src": "https://iili.io/onfD8SR.md.png",
+      "sizes": "any",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
